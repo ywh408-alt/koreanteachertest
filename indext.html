@@ -1,0 +1,890 @@
+Warning: truncated output (original token count: 65966)
+Total output lines: 4473
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CORE 융합학습" />
+  <title>CORE AI 동료교수 학습 앱 · 직업계고 NCS 국어·수학</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts (3종 글씨체: 깔끔 고딕, 부드러운 둥근체, 단정한 명조체) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- QR Code Generator (실제 스마트폰 카메라 스캔 가능) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --app-font: 'Noto Sans KR', 'Nanum Gothic', sans-serif;
+      --bg-pastel-1: #f7f4ff;
+      --bg-pastel-2: #f1fbf7;
+      --bg-pastel-3: #fff8f1;
+    }
+
+    html {
+      font-size: 17px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--app-font);
+      background: linear-gradient(135deg, var(--bg-pastel-1) 0%, var(--bg-pastel-2) 52%, var(--bg-pastel-3) 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 3종 폰트 테마 */
+    body.font-gothic {
+      --app-font: 'Noto Sans KR', 'Nanum Gothic', sans-serif;
+    }
+    body.font-round {
+      --app-font: 'Jua', 'Nanum Gothic', sans-serif;
+    }
+    body.font-myeongjo {
+      --app-font: 'Nanum Myeongjo', serif;
+    }
+
+    /* 국어 교과: 펼쳐진 책 모양 프레임 */
+    .korean-book-frame {
+      background: linear-gradient(90deg, #fffdf9 0%, #fffaf0 48.5%, #e7d8c1 49.6%, #d6c3a5 50%, #e7d8c1 50.4%, #fffaf0 51.5%, #fffdf9 100%);
+      border: 2px solid #e5d5bc;
+      box-shadow:
+        0 18px 40px -15px rgba(120, 85, 45, 0.16),
+        inset 0 0 24px rgba(235, 216, 185, 0.35);
+      position: relative;
+    }
+
+    .korean-book-single {
+      background: linear-gradient(180deg, #fffdf9 0%, #fff9ee 100%);
+      border: 2px solid #e5d5bc;
+      box-shadow:
+        0 18px 40px -15px rgba(120, 85, 45, 0.16),
+        inset 0 0 24px rgba(235, 216, 185, 0.3);
+      position: relative;
+    }
+
+    @media (max-width: 1024px) {
+      .korean-book-frame {
+        background: linear-gradient(180deg, #fffdf9 0%, #fff9ee 100%);
+      }
+    }
+
+    /* 수학 교과: 원목 프레임 녹색 칠판 */
+    .math-chalkboard-frame {
+      background: radial-gradient(circle at 25% 20%, #245743 0%, #194233 60%, #123327 100%);
+      border: 10px solid #9c6b43;
+      box-shadow:
+        0 20px 42px -12px rgba(18, 51, 39, 0.35),
+        inset 0 0 0 2px #784e2d,
+        inset 0 0 32px rgba(0, 0, 0, 0.35);
+      color: #f8fafc;
+    }
+
+    /* 지문·문제 내 클릭 가능한 모든 단어 스타일 */
+    .clickable-word {
+      cursor: pointer;
+      border-radius: 0.35rem;
+      padding: 0 2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .clickable-word:hover {
+      background-color: rgba(168, 85, 247, 0.16);
+      color: #581c87;
+    }
+
+    /* 핵심 지정 선수 어휘 하이라이트 */
+    .vocab-target-word {
+      background: linear-gradient(transparent 58%, rgba(192, 132, 252, 0.35) 58%);
+      border-bottom: 2px dashed #7e22ce;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+
+    /* 수학 문제 내 핵심 직무·수리 용어 하이라이트 */
+    .math-target-word {
+      background: linear-gradient(transparent 60%, rgba(16, 185, 129, 0.24) 60%);
+      border-bottom: 2px dashed #059669;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    /* 내비게이션 음성 낭독 중 문장 하이라이트 */
+    .reading-sentence-active {
+      background-color: #fef08a;
+      border-radius: 0.5rem;
+      padding: 2px 4px;
+      box-shadow: 0 0 0 2px #facc15;
+    }
+
+    /* 책장 넘기기 애니메이션 */
+    @keyframes pageFlipNext {
+      0% { opacity: 0.35; transform: translateX(18px) scale(0.99); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes pageFlipPrev {
+      0% { opacity: 0.35; transform: translateX(-18px) scale(0.99); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .page-flip-next {
+      animation: pageFlipNext 0.26s ease-out;
+    }
+    .page-flip-prev {
+      animation: pageFlipPrev 0.26s ease-out;
+    }
+
+    /* 모바일 하단 앱 탭 바 여백 확보 */
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 76px;
+      }
+    }
+
+    /* 인쇄용 QR 학습지 전용 스타일 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding-bottom: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-worksheet-area {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      .break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="font-gothic selection:bg-purple-200 selection:text-purple-950">
+
+  <!-- 상단 앱 내비게이션 & 글씨체/역할 컨트롤 바 -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-purple-100 shadow-sm no-print">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 앱 브랜드 & 홈 복귀 -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="goHomeScreen()" title="앱 첫 화면으로 이동"
+          class="flex items-center gap-2.5 text-left group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500 via-pink-400 to-emerald-400 text-white font-black flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            CORE
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-black text-base sm:text-lg text-slate-900 tracking-tight">AI 동료교수 융합학습 앱</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-800">고1 NCS</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-semibold">자동차정비 · 기계가공 · 전기제어 의사소통 &amp; 수리활용</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- 중앙 교과 빠른 전환 & 홈 버튼 -->
+      <div class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
+        <button id="nav-home-btn" onclick="goHomeScreen()"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
+          🏠 앱 홈
+        </button>
+        <button id="nav-korean-btn" onclick="enterSubjectApp('korean')"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
+          📖 국어 책
+        </button>
+        <button id="nav-math-btn" onclick="enterSubjectApp('math')"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
+          🧮 수학 칠판
+        </button>
+      </div>
+
+      <!-- 우측 글씨체(3종) · 학생 배지 · 교사/학생 모드 · 동기화/설치 -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- 3종 글씨체 버튼 -->
+        <div class="flex items-center gap-1 bg-purple-50/90 p-1 rounded-2xl border border-purple-200/70" title="글씨체 선택">
+          <button onclick="setFont('font-gothic')" id="font-btn-gothic"
+            class="px-2.5 py-1 rounded-xl text-xs font-extrabold transition">깔끔 고딕</button>
+          <button onclick="setFont('font-round')" id="font-btn-round"
+            class="px-2.5 py-1 rounded-xl text-xs font-extrabold transition">부드러운 둥근체</button>
+          <button onclick="setFont('font-myeongjo')" id="font-btn-myeongjo"
+            class="px-2.5 py-1 rounded-xl text-xs font-extrabold transition">단정한 명조체</button>
+        </div>
+
+        <!-- 현재 접속 학생 학번·이름 배지 -->
+        <span id="header-student-badge" class="hidden px-2.5 py-1 rounded-2xl text-xs font-black bg-purple-100 text-purple-950 border border-purple-300"></span>
+
+        <!-- 역할 전환 (학생 / 교사) -->
+        <button id="role-toggle-btn" onclick="requestRoleSwitch()"
+          class="px-3 py-1.5 rounded-2xl text-xs font-black border shadow-sm transition">
+          🎓 학생 모드
+        </button>
+
+        <!-- PWA 앱 설치 안내 & 기기 동기화 -->
+        <button onclick="openInstallAppModal()" title="스마트폰·PC 홈 화면에 앱 설치"
+          class="px-2.5 py-1.5 rounded-2xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition">
+          📲 앱 설치
+        </button>
+        <button onclick="openSyncModal()" title="다른 기기와 문제·영상 목록 공유"
+          class="px-2.5 py-1.5 rounded-2xl text-xs font-extrabold bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-300 transition">
+          🔗 동기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main id="app-root" class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 sm:py-6">
+    <!-- 동적 렌더링 영역 -->
+  </main>
+
+  <!-- 모바일·태블릿 하단 고정 앱 탭 바 (768px 이하) -->
+  <nav id="mobile-bottom-app-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-purple-200 shadow-lg px-2 py-1.5 flex items-center justify-around no-print">
+    <button onclick="goHomeScreen()" class="flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[11px] font-black text-slate-700 hover:bg-purple-50">
+      <span class="text-base">🏠</span>
+      <span>앱 홈</span>
+    </button>
+    <button onclick="enterSubjectApp('korean')" class="flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[11px] font-black text-purple-800 hover:bg-purple-50">
+      <span class="text-base">📖</span>
+      <span>국어 10제</span>
+    </button>
+    <button onclick="enterSubjectApp('math')" class="flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[11px] font-black text-emerald-800 hover:bg-emerald-50">
+      <span class="text-base">🧮</span>
+      <span>수학 10제</span>
+    </button>
+    <button onclick="turnBookPage(-1)" class="flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[11px] font-black text-slate-700 hover:bg-amber-50">
+      <span class="text-base">◀</span>
+      <span>이전 장</span>
+    </button>
+    <button onclick="turnBookPage(1)" class="flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[11px] font-black text-slate-700 hover:bg-amber-50">
+      <span class="text-base">▶</span>
+      <span>다음 장</span>
+    </button>
+  </nav>
+
+  <!-- 교사 계정 인증 모달 -->
+  <div id="teacher-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-purple-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-900">👩‍🏫 교사 전용 모드 인증</span>
+        <button onclick="closeModal('teacher-auth-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+      </div>
+      <h3 class="text-xl font-black text-slate-900">교사 계정 비밀번호 입력</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        선수학습 결손 검수, AI 대본 승인, 학생별 진행 기록과 학습 로그 히트맵은 교사 전용 계정으로만 열립니다.<br/>
+        <span class="text-purple-700 font-bold">(시연용 기본 비밀번호: <code class="bg-purple-50 px-1.5 py-0.5 rounded">teacher1234</code>)</span>
+      </p>
+      <input id="teacher-pw-input" type="password" placeholder="비밀번호 입력 (teacher1234)"
+        onkeydown="if(event.key==='Enter') confirmTeacherAuth()"
+        class="w-full px-4 py-3 rounded-2xl border-2 border-purple-300 text-base font-bold focus:outline-none focus:border-purple-600" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('teacher-auth-modal')" class="px-4 py-2.5 rounded-2xl bg-slate-100 font-bold text-sm">취소</button>
+        <button onclick="confirmTeacherAuth()" class="px-5 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-sm shadow">
+          교사 모드 열기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 수학 QR 모바일 시청 모달 (실제 EBS 유사 강의 + AI 칠판 판서·내비게이션 음성) -->
+  <div id="qr-player-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 border-2 border-emerald-300 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-900">📱 학생용 물꼬 영상 시청 화면</span>
+          <h3 id="qr-modal-title" class="text-lg sm:text-xl font-black text-slate-900 mt-1">선수지식 개념 영상</h3>
+        </div>
+        <button onclick="closeQrPlayerModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-black">✕</button>
+      </div>
+
+      <!-- 듀얼 탭: 실제 EBS 유사 강의 vs AI 물꼬 칠판 판서 -->
+      <div class="flex flex-wrap gap-2">
+        <button id="qr-tab-real" onclick="switchQrPlayerTab('real')"
+          class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-black bg-emerald-600 text-white shadow">
+          🎬 실제 유사 개념 강의 (EBS 추천)
+        </button>
+        <button id="qr-tab-chalk" onclick="switchQrPlayerTab('chalk')"
+          class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-black bg-slate-100 text-slate-800 hover:bg-slate-200">
+          🧑‍🏫 AI 물꼬 칠판 판서 + 내비게이션 음성
+        </button>
+      </div>
+
+      <!-- 탭 1: 실제 유사 개념 강의 플레이어 -->
+      <div id="qr-real-video-pane" class="space-y-3">
+        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner">
+          <iframe id="qr-youtube-iframe" class="w-full h-full" src="" title="유사 개념 강의 영상"
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-xs sm:text-sm">
+          <div>
+            <span class="font-black text-emerald-950" id="qr-real-video-label">연결된 유사 개념 강의</span>
+            <p class="text-slate-600 text-xs mt-0.5">임베드가 제한된 환경에서는 아래 새 창 열기 버튼으로 바로 시청할 수 있습니다.</p>
+          </div>
+          <a id="qr-youtube-external-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow">
+            ▶ 유튜브에서 바로 열기
+          </a>
+        </div>
+      </div>
+
+      <!-- 탭 2: AI 물꼬 칠판 판서 애니메이션 -->
+      <div id="qr-chalk-video-pane" class="hidden space-y-3">
+        <div class="math-chalkboard-frame rounded-2xl p-3">
+          <div class="w-full aspect-video relative">
+            <canvas id="modal-chalk-canvas" class="w-full h-full rounded-xl block"></canvas>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 p-3 rounded-2xl border border-amber-200">
+          <div id="modal-chalk-caption" class="text-xs sm:text-sm font-bold text-slate-800 flex-1">
+            재생 버튼을 누르면 4단계 칠판 판서와 내비게이션 음성이 함께 재생됩니다.
+          </div>
+          <div class="flex gap-2">
+            <button onclick="startModalChalkPlay()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow">
+              ▶️ 판서·음성 재생
+            </button>
+            <button onclick="stopAllSpeech()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
+              ⏹ 정지
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 기기 간 동기화 모달 (URL 해시 압축 공유) -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-sky-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full text-xs font-black bg-sky-100 text-sky-900">🔗 서버 없이 기기 간 동기화</span>
+        <button onclick="closeModal('sync-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+      </div>
+      <h3 class="text-lg sm:text-xl font-black text-slate-900">교무실 PC · 태블릿 · 스마트폰 자료 동기화</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        교사가 검수한 문항·어휘·승인된 물꼬 영상 목록이 URL 링크에 자동으로 담깁니다. 아래 링크를 복사해 태블릿이나 학생 단톡방에 공유하면 동일한 자료가 그대로 열립니다.
+      </p>
+      <textarea id="sync-share-url" rows="3" readonly
+        class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-300 text-xs font-mono text-slate-700"></textarea>
+      <div class="flex flex-wrap justify-between gap-2">
+        <button onclick="resetAllAppData()" class="px-3.5 py-2 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold text-xs">
+          🔄 초기 기본 데이터로 복원
+        </button>
+        <div class="flex gap-2">
+          <button onclick="copySyncUrl()" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs sm:text-sm shadow">
+            📋 동기화 링크 복사하기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA 앱 설치 안내 모달 -->
+  <div id="install-app-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-amber-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-900">📲 홈 화면에 앱으로 설치</span>
+        <button onclick="closeModal('install-app-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+      </div>
+      <h3 class="text-lg sm:text-xl font-black text-slate-900">스마트폰 · 태블릿 · PC에서 앱처럼 사용하기</h3>
+      <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 bg-amber-50/70 p-4 rounded-2xl border border-amber-200">
+        <p><strong>📱 안드로이드 (Chrome / 삼성 인터넷):</strong> 우측 상단 <code class="bg-white px-1.5 py-0.5 rounded border">⋮ 메뉴</code> → <strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 누르면 바탕화면에 앱 아이콘이 생성됩니다.</p>
+        <p><strong>🍎 아이폰 / 아이패드 (Safari):</strong> 하단 <code class="bg-white px-1.5 py-0.5 rounded border">공유(□↑)</code> 버튼 → <strong>[홈 화면에 추가]</strong>를 선택하세요.</p>
+        <p><strong>💻 PC (Chrome / Edge):</strong> 주소창 오른쪽의 <strong>[앱 설치 아이콘]</strong>을 클릭하면 독립된 앱 창으로 실행됩니다.</p>
+      </div>
+      <div id="pwa-direct-install-wrap" class="hidden">
+        <button onclick="triggerPwaInstall()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-emerald-600 text-white font-black text-sm shadow">
+          ✨ 지금 바로 앱 설치하기
+        </button>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeModal('install-app-modal')" class="px-5 py-2 rounded-2xl bg-slate-800 text-white font-extrabold text-xs sm:text-sm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 메시지 (alert() 미사용) -->
+  <div id="toast-banner" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/15 text-xs sm:text-sm font-bold text-center transition no-print">
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. PWA 웹 앱 매니페스트 동적 등록 (단일 HTML 파일에서도 앱 설치 지원)
+     *************************************************************************/
+    let deferredInstallPrompt = null;
+
+    (function registerDynamicPwaManifest() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="50%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#g)"/>
+          <text x="256" y="245" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="112">CORE</text>
+          <text x="256" y="345" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-weight="800" font-size="54">NCS 국어·수학</text>
+        </svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: 'CORE AI 동료교수 융합학습 앱',
+          short_name: 'CORE 융합학습',
+          start_url: location.href,
+          display: 'standalone',
+          background_color: '#f7f4ff',
+          theme_color: '#7c3aed',
+          icons: [
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {
+        // 일부 샌드박스 환경 무시
+      }
+    })();
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const wrap = document.getElementById('pwa-direct-install-wrap');
+      if (wrap) wrap.classList.remove('hidden');
+    });
+
+    function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('브라우저 메뉴의 [홈 화…53966 tokens truncated…<div>
+              <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900">1단계 · 수리 막힘 지점 예측 및 CSV 성취기준 AI 선택</span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1">${escapeHtml(item.title)}</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-black">
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900">채택 ${counts.adopted}</span>
+              <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900">수정 ${counts.modified}</span>
+              <span class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-900">기각 ${counts.rejected}</span>
+              <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-900">추가 ${counts.added}</span>
+            </div>
+          </div>
+
+          <!-- 2022 개정 수학과 교육과정 CSV 연동 & AI 성취기준 자동 선택 패널 -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50 via-emerald-50 to-teal-50 border-2 border-emerald-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-700 text-white">📂 첨부 CSV 성취기준 데이터 AI 분석 연동</span>
+                <div class="text-xs font-bold text-slate-700 mt-1">
+                  연결 파일: <span class="text-emerald-950 font-black">${escapeHtml(appState.math.curriculumCsvFileName || '1반,2반(생성형 AI젤로 과제).csv')}</span> (총 ${allCsvRecords.length}개 성취기준)
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-400 text-emerald-950 text-xs font-black shadow-2xs">
+                  📁 CSV 파일 다시 불러오기
+                  <input type="file" accept=".csv" onchange="handleMathCsvFileUpload(event)" class="hidden" />
+                </label>
+                <button onclick="aiSelectMathStandardsFromCsv()"
+                  class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow">
+                  🤖 현재 문항 AI 성취기준 선택
+                </button>
+                <button onclick="aiSelectAllMathItemsFromCsv()"
+                  class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-black shadow">
+                  ✨ 10문항 전체 일괄 매칭
+                </button>
+              </div>
+            </div>
+
+            ${aiRecs.length > 0 ? `
+              <div class="bg-white/90 rounded-2xl p-3 border border-emerald-200 space-y-2">
+                <div class="text-xs font-black text-emerald-950">✨ AI 분석 추천 성취기준 TOP 5 (클릭 시 본시 또는 초·중 선수 근거로 즉시 적용)</div>
+                <div class="space-y-1.5">
+                  ${aiRecs.map(rec => `
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs">
+                      <div class="flex-1 min-w-[200px]">
+                        <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-black mr-1">${escapeHtml(rec.subject)}</span>
+                        <span class="font-black text-slate-900">${escapeHtml(rec.code)}</span>
+                        <span class="font-bold text-slate-800 ml-1">${escapeHtml(rec.content)}</span>
+                        <p class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(rec.guide)}</p>
+                      </div>
+                      <button onclick="applyCsvStandardToCurrentMath('${escapeJsStr(rec.code)}', '${escapeJsStr(rec.content)}', '${escapeJsStr(rec.level)}', '${escapeJsStr(rec.subject)}', '${escapeJsStr(rec.guide)}')"
+                        class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black shrink-0">
+                        ${(rec.level.includes('초등') || rec.level.includes('중학')) ? '+ 선수근거 추가' : '✔️ 본시 성취기준 적용'}
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- 과목 필터 및 키워드 직접 검색 -->
+            <div class="space-y-2 pt-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1">
+                  ${['전체', '기본수학1', '기본수학2', '공통수학1', '공통수학2', '중학교', '초등학교'].map(f => `
+                    <button onclick="setMathCsvFilter('${f}')"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-black border ${courseFilter === f ? 'bg-slate-800 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">
+                      ${f}
+                    </button>
+                  `).join('')}
+                </div>
+                <input type="text" value="${escapeHtml(appState.math.csvSearchQuery || '')}"
+                  oninput="setMathCsvSearch(this.value)"
+                  placeholder="성취기준 코드·키워드 검색 (예: 반비례, 이차방정식)..."
+                  class="px-3 py-1 rounded-xl border border-slate-300 text-xs bg-white w-full sm:w-64" />
+              </div>
+
+              <div class="max-h-44 overflow-y-auto space-y-1.5 pr-1">
+                ${filteredCsvRecords.map(rec => `
+                  <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-white border border-slate-200 text-xs">
+                    <div class="flex-1 min-w-[200px]">
+                      <span class="text-[10px] font-black text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded mr-1">${escapeHtml(rec.subject)}</span>
+                      <span class="font-black text-slate-900">${escapeHtml(rec.code)}</span>
+                      <span class="text-slate-700 font-semibold ml-1">${escapeHtml(rec.content)}</span>
+                    </div>
+                    <button onclick="applyCsvStandardToCurrentMath('${escapeJsStr(rec.code)}', '${escapeJsStr(rec.content)}', '${escapeJsStr(rec.level)}', '${escapeJsStr(rec.subject)}', '${escapeJsStr(rec.guide)}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 text-[11px] font-black transition shrink-0">
+                      선택 적용
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800">
+            문제: ${escapeHtml(item.problemText)}
+          </div>
+
+          <div class="space-y-3">
+            ${item.predictions.map((p, idx) => `
+              <div class="p-3.5 rounded-2xl border ${p.category === 'in_unit' ? 'bg-slate-100 border-slate-300' : 'bg-emerald-50/50 border-emerald-200'} space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-black text-sm text-slate-900">📌 ${escapeHtml(p.conceptName)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-white border">
+                    ${p.category === 'in_unit' ? '단원 내 선행 (영상 자동 제외)' : escapeHtml(p.status)}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-700">${escapeHtml(p.reason)}</p>
+                <input id="math-pred-reason-${idx}" type="text" value="${escapeHtml(p.teacherNote || '')}" placeholder="판단 사유 입력 (수정·기각 시 필수)..."
+                  class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="updateMathPredictionStatus(${idx}, 'adopted')" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-black">채택 (물꼬 영상 연결)</button>
+                  <button onclick="updateMathPredictionStatus(${idx}, 'modified')" class="px-3 py-1 rounded-xl bg-amber-500 text-white text-xs font-black">수정</button>
+                  <button onclick="updateMathPredictionStatus(${idx}, 'rejected')" class="px-3 py-1 rounded-xl bg-rose-600 text-white text-xs font-black">기각</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+            <div class="text-xs font-black text-amber-950">➕ 교사 직접 선수지식 / 제외 항목 추가</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="new-math-concept" type="text" placeholder="개념명 (예: 비례와 반비례 관계식)" class="px-3 py-2 rounded-xl border text-xs bg-white" />
+              <select id="new-math-category" class="px-3 py-2 rounded-xl border text-xs bg-white font-bold">
+                <option value="prerequisite">선수지식 (물꼬 영상 대상)</option>
+                <option value="in_unit">단원 내 선행 (영상 제외)</option>
+                <option value="strategy_out">문제 읽기/전략 (out)</option>
+              </select>
+              <input id="new-math-reason" type="text" placeholder="추가 판단 사유 (필수)" class="px-3 py-2 rounded-xl border text-xs bg-white" />
+            </div>
+            <button onclick="addMathPrediction()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">항목 추가하기</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMathTeacherStep2() {
+      const videoKeys = Object.keys(appState.math.videoLibrary);
+      const selectedConcept = videoKeys[0];
+      const video = appState.math.videoLibrary[selectedConcept];
+
+      return `
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900">2단계 · 네 칸 물꼬 영상 대본 검수 (원래 문제 정답 자동 차단)</span>
+              <h3 class="text-lg font-black text-slate-900 mt-1">공유 선수지식 수만큼만 대본 생성 (총 ${videoKeys.length}개 개념 공유)</h3>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${videoKeys.map(k => `
+              <button onclick="selectMathScriptConcept('${escapeJsStr(k)}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-black border ${k === selectedConcept ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-emerald-50 text-emerald-900 border-emerald-200'}">
+                ${escapeHtml(k)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="math-script-editor-box" class="space-y-3">
+            ${buildMathScriptEditorInnerHtml(selectedConcept, video)}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMathScriptConcept(conceptName) {
+      const box = document.getElementById('math-script-editor-box');
+      const video = appState.math.videoLibrary[conceptName];
+      if (box && video) {
+        box.innerHTML = buildMathScriptEditorInnerHtml(conceptName, video);
+      }
+    }
+
+    function buildMathScriptEditorInnerHtml(conceptName, video) {
+      const labels = ['① 막힘 짚기', '② 핵심 원리', '③ 기초 예제 (다른 숫자 사용)', '④ 문제 적용 힌트 (정답 비노출)'];
+      return `
+        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+          <div class="font-black text-sm text-emerald-950">📌 편집 중인 공유 선수지식: ${escapeHtml(conceptName)}</div>
+          ${labels.map((lb, idx) => `
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">${lb}</label>
+              <textarea id="script-box-${idx}" rows="2" class="w-full p-2.5 rounded-xl border border-emerald-300 text-xs bg-white">${escapeHtml((video.script && video.script[idx]) || '')}</textarea>
+            </div>
+          `).join('')}
+          <button onclick="saveMathScript('${escapeJsStr(conceptName)}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black shadow">
+            ✅ 대본 저장 및 정답 비노출 검증
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMathTeacherStep3() {
+      const videoKeys = Object.keys(appState.math.videoLibrary);
+      const conceptName = videoKeys[0];
+      const video = appState.math.videoLibrary[conceptName];
+      const catalog = REAL_MATH_VIDEO_CATALOG[conceptName] || REAL_MATH_VIDEO_CATALOG['비례와 반비례 관계식'];
+
+      return `
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 shadow-md space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900">3단계 · 실제 유사 강의 연결 &amp; AI 칠판 영상 승인</span>
+              <h3 class="text-lg font-black text-slate-900 mt-1">승인된 영상만 학생 QR 학습지와 시청 페이지에 공개됩니다</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${videoKeys.map(k => {
+              const v = appState.math.videoLibrary[k];
+              return `
+                <div class="p-4 rounded-2xl border-2 ${v.approved ? 'border-emerald-300 bg-emerald-50/40' : 'border-amber-300 bg-amber-50/40'} space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-black text-sm text-slate-900">${escapeHtml(k)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${v.approved ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
+                      ${v.approved ? '✅ 승인 완료 (QR 공개됨)' : '⏳ 미승인 (QR 숨김)'}
+                    </span>
+                  </div>
+                  <div class="text-xs text-slate-700 font-semibold">🎬 연결 강의: ${escapeHtml(v.realVideoTitle || '')}</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button onclick="toggleApproveMathVideo('${escapeJsStr(k)}')"
+                      class="px-3 py-1.5 rounded-xl text-xs font-black ${v.approved ? 'bg-slate-200 text-slate-800' : 'bg-emerald-600 text-white'}">
+                      ${v.approved ? '승인 해제' : '✅ 영상 승인하기'}
+                    </button>
+                    <button onclick="openQrPlayerModal('${escapeJsStr(k)}')"
+                      class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-black">
+                      ▶ 미리보기
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- 추천 유사 개념 영상 선택 및 직접 URL 교체 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="text-xs font-black text-slate-800">🎬 [${escapeHtml(conceptName)}] 추천 EBS 유사 개념 강의 교체 또는 YouTube URL 직접 연결</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectRecommendedRealVideo('${escapeJsStr(conceptName)}', '${catalog.videoId}', '${escapeJsStr(catalog.title)}')"
+                class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-xs font-bold hover:bg-emerald-50">
+                기본 추천: ${escapeHtml(catalog.title)}
+              </button>
+              ${(catalog.alternatives || []).map(alt => `
+                <button onclick="selectRecommendedRealVideo('${escapeJsStr(conceptName)}', '${alt.videoId}', '${escapeJsStr(alt.title)}')"
+                  class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:bg-emerald-50">
+                  대체 강의: ${escapeHtml(alt.title)}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex gap-2">
+              <input id="custom-yt-url-input" type="text" placeholder="직접 찾은 YouTube 강의 URL 붙여넣기 (https://www.youtube.com/watch?v=...)"
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+              <button onclick="applyCustomYoutubeUrl('${escapeJsStr(conceptName)}')" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-black">URL 적용</button>
+            </div>
+          </div>
+
+          <!-- AI 칠판 판서 미리보기 캔버스 -->
+          <div class="math-chalkboard-frame rounded-2xl p-3 space-y-2">
+            <div class="w-full aspect-video relative">
+              <canvas id="teacher-preview-chalk" class="w-full h-full rounded-xl block"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white/10 p-2.5 rounded-xl">
+              <span id="teacher-chalk-caption" class="text-xs font-bold text-amber-100">판서 미리보기 버튼을 눌러 장면별 음성과 마지막 정지 장면을 확인하세요.</span>
+              <div class="flex gap-2">
+                <button onclick="playChalkboardSequence('teacher-preview-chalk', 'teacher-chalk-caption', '${escapeJsStr(conceptName)}')"
+                  class="px-3.5 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-black">
+                  ▶️ 판서·음성 재생
+                </button>
+                <button onclick="stopAllSpeech()" class="px-3 py-1.5 rounded-xl bg-white/20 text-white text-xs font-bold">⏹ 정지</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 17. 공통 유틸리티 (모달, 토스트, 헤더 버튼 상태 갱신, 전체 렌더링)
+     *************************************************************************/
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openInstallAppModal() {
+      openModal('install-app-modal');
+    }
+
+    function openSyncModal() {
+      saveState(true);
+      const area = document.getElementById('sync-share-url');
+      if (area) area.value = window.location.href;
+      openModal('sync-modal');
+    }
+
+    function copySyncUrl() {
+      const area = document.getElementById('sync-share-url');
+      if (!area) return;
+      area.select();
+      area.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('📋 동기화 링크가 클립보드에 복사되었습니다!');
+      } catch (e) {
+        showToast('링크를 직접 선택하여 복사해 주세요.');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsStr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function updateHeaderButtons() {
+      const homeBtn = document.getElementById('nav-home-btn');
+      const korBtn = document.getElementById('nav-korean-btn');
+      const mathBtn = document.getElementById('nav-math-btn');
+
+      if (homeBtn && korBtn && mathBtn) {
+        homeBtn.className = appState.view === 'home'
+          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-slate-800 text-white shadow-xs'
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-white';
+        korBtn.className = (appState.view === 'subject' && appState.subject === 'korean')
+          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-purple-600 text-white shadow-xs'
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-white';
+        mathBtn.className = (appState.view === 'subject' && appState.subject === 'math')
+          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 text-white shadow-xs'
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-white';
+      }
+
+      ['font-gothic', 'font-round', 'font-myeongjo'].forEach(fc => {
+        const btn = document.getElementById('font-btn-' + fc.replace('font-', ''));
+        if (!btn) return;
+        btn.className = appState.fontClass === fc
+          ? 'px-2.5 py-1 rounded-xl text-xs font-black bg-purple-600 text-white shadow-2xs'
+          : 'px-2.5 py-1 rounded-xl text-xs font-extrabold text-purple-900 hover:bg-purple-100';
+      });
+
+      const roleBtn = document.getElementById('role-toggle-btn');
+      if (roleBtn) {
+        if (isTeacherMode()) {
+          roleBtn.textContent = '👩‍🏫 교사 모드 (로그아웃)';
+          roleBtn.className = 'px-3 py-1.5 rounded-2xl text-xs font-black bg-purple-600 text-white border border-purple-700 shadow-sm';
+        } else {
+          roleBtn.textContent = '🎓 학생 모드';
+          roleBtn.className = 'px-3 py-1.5 rounded-2xl text-xs font-black bg-emerald-50 text-emerald-950 border border-emerald-300 shadow-sm';
+        }
+      }
+
+      // 상단 학생 학번·이름 배지 갱신
+      const badge = document.getElementById('header-student-badge');
+      if (badge) {
+        const sid = (appState.studentProfile && appState.studentProfile.studentId || '').trim();
+        const sname = (appState.studentProfile && appState.studentProfile.studentName || '').trim();
+        if (sid && sname) {
+          badge.textContent = `🪪 ${sid} ${sname}`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderAll() {
+      document.body.classList.remove('font-gothic', 'font-round', 'font-myeongjo');
+      document.body.classList.add(appState.fontClass || 'font-gothic');
+      updateHeaderButtons();
+
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (appState.view === 'home') {
+        root.innerHTML = renderHomeLauncher();
+      } else if (appState.subject === 'korean') {
+        root.innerHTML = renderKoreanWorkspace();
+        refreshKoreanChatContainer();
+      } else {
+        root.innerHTML = renderMathWorkspace();
+        refreshMathChatContainer();
+        setTimeout(() => {
+          renderAllQrCodes();
+          const videoKeys = Object.keys(appState.math.videoLibrary);
+          if (videoKeys[0] && document.getElementById('teacher-preview-chalk')) {
+            const v = appState.math.videoLibrary[videoKeys[0]];
+            drawChalkboardScene('teacher-preview-chalk', videoKeys[0], 0, v.script[0]);
+          }
+        }, 40);
+      }
+    }
+
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
